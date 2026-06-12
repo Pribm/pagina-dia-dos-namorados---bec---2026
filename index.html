@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8e1538" />
+  <title>Para Bec, com amor</title>
+
+  <style>
+    :root {
+      --wine: #7f1634;
+      --wine-dark: #4f0e23;
+      --rose: #d9577b;
+      --blush: #f9e6eb;
+      --cream: #fffaf7;
+      --paper: rgba(255, 255, 255, 0.9);
+      --text: #3e2330;
+      --muted: #7f6470;
+      --shadow: 0 24px 70px rgba(79, 14, 35, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.75), transparent 24rem),
+        radial-gradient(circle at 85% 15%, rgba(255, 215, 226, 0.9), transparent 22rem),
+        linear-gradient(135deg, #fce8ed 0%, #f5cbd6 45%, #e99ab0 100%);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page-shell {
+      position: relative;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      z-index: 2;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -60px;
+      color: rgba(127, 22, 52, 0.18);
+      animation: rise linear infinite;
+      filter: blur(0.2px);
+      user-select: none;
+    }
+
+    .heart:nth-child(1) { left: 6%;  font-size: 22px; animation-duration: 14s; animation-delay: -3s; }
+    .heart:nth-child(2) { left: 18%; font-size: 34px; animation-duration: 18s; animation-delay: -9s; }
+    .heart:nth-child(3) { left: 35%; font-size: 18px; animation-duration: 12s; animation-delay: -6s; }
+    .heart:nth-child(4) { left: 52%; font-size: 30px; animation-duration: 16s; animation-delay: -12s; }
+    .heart:nth-child(5) { left: 70%; font-size: 24px; animation-duration: 13s; animation-delay: -4s; }
+    .heart:nth-child(6) { left: 86%; font-size: 38px; animation-duration: 20s; animation-delay: -15s; }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      12%  { opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(24deg); opacity: 0; }
+    }
+
+    .hero {
+      min-height: 72vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 52px 24px;
+      border-radius: 34px;
+      background:
+        linear-gradient(rgba(79, 14, 35, 0.54), rgba(79, 14, 35, 0.72)),
+        url("17812446813545646556271547231233.jpg") center/cover no-repeat;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      color: #fff;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      font-size: 0.82rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 6.8rem);
+      line-height: 0.95;
+      font-weight: 500;
+    }
+
+    .hero-subtitle {
+      margin: 22px auto 0;
+      max-width: 630px;
+      font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+      line-height: 1.7;
+      opacity: 0.96;
+    }
+
+    .hero-heart {
+      display: inline-grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      margin-top: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      font-size: 1.8rem;
+    }
+
+    .content-card {
+      margin-top: -48px;
+      position: relative;
+      z-index: 3;
+      padding: clamp(28px, 5vw, 64px);
+      border-radius: 30px;
+      background: var(--paper);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .lang-button {
+      border: 1px solid rgba(127, 22, 52, 0.22);
+      border-radius: 999px;
+      padding: 11px 18px;
+      cursor: pointer;
+      color: var(--wine-dark);
+      background: transparent;
+      transition: 0.2s ease;
+    }
+
+    .lang-button:hover,
+    .lang-button.active {
+      background: var(--wine);
+      color: #fff;
+      border-color: var(--wine);
+      transform: translateY(-1px);
+    }
+
+    .letter {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: left;
+      font-size: clamp(1.08rem, 2vw, 1.26rem);
+      line-height: 1.95;
+    }
+
+    .letter p {
+      margin: 0 0 1.45em;
+    }
+
+    .letter .opening {
+      font-size: 1.25em;
+      color: var(--wine);
+    }
+
+    .closing {
+      text-align: center;
+      margin-top: 42px;
+    }
+
+    .closing .love {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: var(--wine);
+      font-style: italic;
+    }
+
+    .closing .phrase {
+      margin: 16px 0 0;
+      font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+      line-height: 1.8;
+    }
+
+    .closing .valentine {
+      margin: 28px 0 0;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      color: var(--rose);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 42px auto;
+      color: var(--rose);
+      max-width: 480px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(to right, transparent, rgba(127, 22, 52, 0.35));
+    }
+
+    .divider::after {
+      background: linear-gradient(to left, transparent, rgba(127, 22, 52, 0.35));
+    }
+
+    .signature {
+      margin-top: 34px;
+      text-align: right;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: rgba(79, 14, 35, 0.72);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        width: min(100% - 18px, 1120px);
+        padding-top: 9px;
+      }
+
+      .hero {
+        min-height: 62vh;
+        border-radius: 24px;
+        padding: 44px 18px 72px;
+      }
+
+      .hero::after {
+        inset: 10px;
+        border-radius: 18px;
+      }
+
+      .content-card {
+        margin-top: -38px;
+        border-radius: 24px;
+        padding: 28px 20px 34px;
+      }
+
+      .letter {
+        line-height: 1.8;
+      }
+
+      .signature {
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart {
+        animation: none;
+        display: none;
+      }
+
+      * {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span class="heart">♥</span>
+    <span class="heart">♡</span>
+    <span class="heart">♥</span>
+    <span class="heart">♡</span>
+    <span class="heart">♥</span>
+    <span class="heart">♡</span>
+  </div>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Uma carta para você</p>
+        <h1>Bec</h1>
+        <p class="hero-subtitle">
+          Mais do que ontem.<br />
+          Menos do que amanhã.
+        </p>
+        <div class="hero-heart" aria-hidden="true">♥</div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="toolbar" aria-label="Escolha o idioma">
+        <button class="lang-button active" type="button" data-lang="pt">
+          Português
+        </button>
+        <button class="lang-button" type="button" data-lang="en">
+          English
+        </button>
+      </div>
+
+      <article class="letter" id="letter-pt" lang="pt-BR">
+        <p class="opening">Minha princesa Bec,</p>
+
+        <p>
+          Hoje vou escrever para você em português por conta desta data especial...
+          e também porque quero expressar o meu amor por ti.
+        </p>
+
+        <p>
+          Desde que te vi pela primeira vez na minha frente, eu sabia que esta data
+          aconteceria. De fato, sei que ela vai se repetir por muitos anos, porque,
+          a cada dia que passa, eu te amo mais.
+        </p>
+
+        <p>
+          Sinto que estamos evoluindo cada vez mais a nossa relação e a nossa amizade.
+          Também sinto que, quanto mais convivemos, maior é a admiração que tenho pelo
+          ser humano formidável que você é, pelo teu talento, pela tua paixão e pelo
+          cuidado que coloca em tudo o que faz.
+        </p>
+
+        <p>
+          Ver a tua dedicação e o quanto você é sonhadora me inspira e me faz querer
+          ser uma pessoa melhor a cada dia.
+        </p>
+
+        <p>
+          Obrigado por trazer vida à nossa casa. Obrigado por ser uma parceira tão
+          incrível e, principalmente, por estar ao meu lado.
+        </p>
+
+        <div class="divider" aria-hidden="true">♥</div>
+
+        <div class="closing">
+          <p class="love">Te amo...</p>
+          <p class="phrase">
+            Mais do que ontem...<br />
+            Menos do que amanhã...
+          </p>
+          <p class="valentine">Feliz Dia dos Namorados! ♡</p>
+        </div>
+
+        <p class="signature">Com todo o meu amor, Paulo</p>
+      </article>
+
+      <article class="letter hidden" id="letter-en" lang="en">
+        <p class="opening">My princess Bec,</p>
+
+        <p>
+          Today I am writing to you in Portuguese because of this special date...
+          and also because I want to express all my love for you.
+        </p>
+
+        <p>
+          From the first moment I saw you standing in front of me, I knew this day
+          would come. In fact, I know it will be celebrated for many years, because
+          with every passing day, I love you more.
+        </p>
+
+        <p>
+          I feel that our relationship and our friendship are growing stronger and
+          deeper every day. I also feel that the more time we spend together, the more
+          I admire the remarkable person you are — your talent, your passion, and the
+          care you put into everything you do.
+        </p>
+
+        <p>
+          Seeing your dedication and your beautiful, dreaming spirit inspires me and
+          makes me want to become a better person every day.
+        </p>
+
+        <p>
+          Thank you for bringing life into our home. Thank you for being such an
+          incredible partner and, most of all, for always being by my side.
+        </p>
+
+        <div class="divider" aria-hidden="true">♥</div>
+
+        <div class="closing">
+          <p class="love">I love you...</p>
+          <p class="phrase">
+            More than yesterday...<br />
+            Less than tomorrow...
+          </p>
+          <p class="valentine">Happy Valentine's Day! ♡</p>
+        </div>
+
+        <p class="signature">With all my love, Paulo</p>
+      </article>
+    </section>
+
+    <footer>
+      Feito com amor para Bec ♥
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".lang-button");
+    const portugueseLetter = document.getElementById("letter-pt");
+    const englishLetter = document.getElementById("letter-en");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const language = button.dataset.lang;
+
+        buttons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        const showPortuguese = language === "pt";
+
+        portugueseLetter.classList.toggle("hidden", !showPortuguese);
+        englishLetter.classList.toggle("hidden", showPortuguese);
+
+        document.documentElement.lang = showPortuguese ? "pt-BR" : "en";
+      });
+    });
+  </script>
+</body>
+</html>
